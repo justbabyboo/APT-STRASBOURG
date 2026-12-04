@@ -1,0 +1,60 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: #000; color: #f5f5f7;
+  font-family: "SamsungOne", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(1200px 700px at 20% 10%, #1d2b44 0%, transparent 60%),
+    radial-gradient(1000px 600px at 85% 90%, #2a1d3a 0%, transparent 60%),
+    #0b0b0f;
+}
+header {
+  position: absolute; top: 90px; left: 140px; right: 140px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+#greeting { font-size: 56px; font-weight: 600; letter-spacing: -0.5px; }
+#clock { font-size: 44px; font-weight: 300; color: #a1a1a6; font-variant-numeric: tabular-nums; }
+
+main {
+  position: absolute; top: 330px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 60px;
+}
+.tile { width: 360px; text-align: center; }
+.card {
+  width: 360px; height: 360px; border-radius: 44px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,.45);
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+  position: relative; overflow: hidden;
+}
+.card::after { /* reflet façon tvOS */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 45%);
+  opacity: 0; transition: opacity .18s;
+}
+.card svg { width: 46%; height: 46%; }
+.label {
+  margin-top: 34px; font-size: 34px; font-weight: 500; color: #a1a1a6;
+  transition: color .18s, transform .18s;
+}
+.tile.focus .card { transform: scale(1.12); box-shadow: 0 40px 80px rgba(0,0,0,.6); }
+.tile.focus .card::after { opacity: 1; }
+.tile.focus .label { color: #fff; transform: translateY(18px); }
+
+footer {
+  position: absolute; bottom: 80px; left: 0; right: 0;
+  text-align: center; font-size: 26px; color: #6e6e73;
+}
+#toast {
+  position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%);
+  background: rgba(40,40,45,.92); padding: 22px 40px; border-radius: 22px;
+  font-size: 28px; opacity: 0; transition: opacity .25s;
+}
+#toast.show { opacity: 1; }
+body.watching #bg, body.watching header, body.watching main,
+body.watching footer { visibility: hidden; }
+body.watching { background: transparent; }
